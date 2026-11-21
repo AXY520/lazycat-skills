@@ -15,7 +15,9 @@
 
 ## 1. 需求与配置
 
-分析架构、端口/协议、镜像入口/UID、依赖、内部数据与用户文件、业务鉴权和最小权限。按需读取：
+分析架构、端口/协议、镜像入口/UID、依赖、内部数据与用户文件、业务鉴权和最小权限。
+
+为懒猫微服私有云同步项目镜像时，只选择 `linux/amd64`（`x86_64`）。执行步骤见 `references/store-publish.md`。
 
 | 文件/问题 | 参考 |
 | --- | --- |
@@ -24,7 +26,7 @@
 | lzc-build.yml / lzc-build.dev.yml | `references/build-spec.md` |
 | 静态资源导入/导出 | `references/resource-export.md` |
 | 权限、初始化、持久化、探针 | `references/troubleshooting.md` |
-| 发布与审核要求 | `references/store-publish.md` |
+| 镜像同步、发布与审核要求 | `references/store-publish.md` |
 | 上传／下载接入网盘文件选择器 | `references/file-picker.md` |
 
 V2 静态元数据、权限、import_resources 不放 manifest 顶层。dev 只保留差异；package_override 按顶层整体覆盖；image-only 可不带内容归档。buildscript 不得调用 project build。

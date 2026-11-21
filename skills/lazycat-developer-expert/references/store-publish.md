@@ -1,25 +1,29 @@
-# 应用商店上架与发布
+# 项目镜像同步与应用商店发布
 
 来源：[发布流程](https://developer.lazycat.cloud/publish-app.html)、[上架审核指南](https://developer.lazycat.cloud/store-submission-guide.html)。提交前执行 `references/spec-sync.md` 并读取当前原文；以下是检查清单，不是“保证审核通过”。
 
 本仓库只交付 LPK V2。上架前先检查完整中英文 `locales`，仅在用户明确要求时添加 `usage`；包含文件上传／下载功能时，文件拦截是必做接入项。
 
-## 1. 准备与镜像
+## 1. 同步项目镜像
 
-1. 注册[社区账号](https://lazycat.cloud/login?redirect=https://developer.lazycat.cloud/)，到[开发者中心](https://developer.lazycat.cloud/manage)申请开发者资格。
-2. 核实镜像版本、架构、许可证、持久化和首次登录。普通外部镜像上架前依官方要求复制到 registry.lazycat.cloud，并在源 manifest 中替换为实际返回地址。
-3. copy-image 在服务端 pull，不能上传仅存在于本机的私有镜像；内嵌镜像方案按当前商店政策另行核验，不假定免审。
+1. 首次使用官方镜像仓库时，注册[社区账号](https://lazycat.cloud/login?redirect=https://developer.lazycat.cloud/)，到[开发者中心](https://developer.lazycat.cloud/manage)申请开发者资格。
+2. 为懒猫微服私有云同步项目镜像时，逐个确认源镜像及其标签提供 `linux/amd64`（`x86_64`），只同步这一架构。若源镜像缺少 `linux/amd64`，报告具体镜像和标签，并暂停同步该镜像。
+3. 向 `registry.lazycat.cloud` 同步时，对每个要复制的镜像显式传 `--arch amd64`。执行前用 `lzc-cli appstore copy-image --help` 核对当前 CLI 的参数。同步成功后，在源 manifest 中将对应引用替换为实际返回的镜像地址。
 
 ```bash
 # 官方演示镜像；实际提交使用已核实版本的目标镜像
-lzc-cli appstore copy-image alpine:3.18
+lzc-cli appstore copy-image --arch amd64 alpine:3.18
 ```
 
 命令输出形如 `registry.lazycat.cloud/<社区用户名>/<镜像>:<内容tag>`。不要在可执行 shell 示例中把尖括号占位符当作真实参数，也不要把示例 tag 当作当前最新。
 
-官方仓库限制：tag 按镜像 ID 固化；服务端强制 pull；镜像须公网可访问；未被商店应用引用的镜像可能被回收；仓库仅供微服使用，外部有访问限速。
+2026-11-21 核对[官方发布流程原文](https://gitee.com/lazycatcloud/lzc-developer-doc/raw/master/docs/publish-app.md)（SHA-256 `ff4d5e6e2244dcb194184149ea1aea30431942dc23b2a2aafe030373054445d6`）及[官方 lzc-cli 2.0.9](https://www.npmjs.com/package/@lazycatcloud/lzc-cli/v/2.0.9) 的 `copy-image` 参数。
+
+官方仓库的 tag 按镜像 ID 固化。`copy-image` 由服务端拉取，源镜像须公网可访问。未被商店应用引用的镜像可能被回收，微服外部访问有限速。
 
 ## 2. 上架审核要求
+
+普通外部镜像上架前依官方要求复制到官方镜像仓库，并核实版本、架构、许可证、持久化和首次登录。内嵌镜像方案按当前商店政策核验。
 
 1. **资料完备**：logo、名称、描述、截图齐全；package.yml 中 `locales.zh-CN` 与 `locales.en-US` 均须完整填写 `name`、`description`，已声明的入口标题也须有两种语言。`usage` 仅在用户明确要求时添加，届时同时提供中英文；未要求时不生成任何 usage 字段。
 2. **可安装与加载**：测试首装、依赖可达、首次加载及加载响应。
