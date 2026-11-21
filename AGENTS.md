@@ -129,4 +129,4 @@ node scripts/build-skills.mjs --check  # 校验，不一致则非零退出
 3. 修改技能内容后，使用 changelog-maintenance 技能更新 CHANGELOG.md；若未安装，将其安装/加载到已忽略的 `.agents/skills/` 再读取使用，不得把第三方技能提交到仓库。可使用已核验的来源 `aj-geddes/useful-ai-prompts` 中该技能，记录所用 commit，不伪造发布版本或日期
 4. **修改任何技能内容后，必须运行 `node scripts/build-skills.mjs` 重新生成打包件，并确认 `--check` 通过**
 5. **任何写/改平台配置及打包/构建类需求的第一个动作是执行所在技能的 `references/spec-sync.md` 规范校准**，不要用本地快照直接生成配置；提交前还需运行自动检查和测试，禁止带已知失败提交
-6. 每次提交推送前，确认远程地址为 `git@github.com:whoamihappyhacking/lazycat-skills.git`
+6. 每次提交推送前，确认远程地址为 `git@github.com:AXY520/lazycat-skills.git`，目标分支为 `main`。

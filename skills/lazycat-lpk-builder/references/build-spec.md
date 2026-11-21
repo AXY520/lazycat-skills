@@ -83,6 +83,12 @@ application:
 
 ## 4. 内嵌镜像
 
+本仓库要求单个镜像超过 **200 MB** 时只通过镜像仓库分发。按目标架构的最终镜像完整大小判断，包含可复用的上游层。已拉取或构建的镜像可用 `docker image inspect` 查看 `Size` 字段，超过 `200000000` 字节即适用。
+
+在 `lzc-manifest.yml` 的 `application.image` 或 `services.<服务名>.image` 中填写目标微服可拉取的仓库镜像地址。已有公网镜像按需参考 `references/store-publish.md` 同步。仅在本地的自建镜像先推送到可访问的仓库。从内嵌迁移时，替换对应的 `embed:<alias>` 引用，移除实际使用的构建配置中对应的 `images.<alias>` 条目，并核对包内的 `manifest.yml` 和 `images.lock`（若存在）。
+
+不超过 200 MB 的镜像可按下列方式配置内嵌。字段于 2026-11-21 核对，原文 SHA-256 为 `7a2ab47c85f7679e9c113e94e2c917a4e1a28c952f05c32995493f756505fbba`。[官方构建规范原文](https://gitee.com/lazycatcloud/lzc-developer-doc/raw/master/docs/spec/build.md)
+
 ```yaml
 # lzc-build.yml 片段；假定项目根有 Dockerfile
 images:
